@@ -1,0 +1,101 @@
+name: Отчет о дефекте
+description: Шаблон для регистрации найденных ошибок в работе приложения
+title: "[Ошибка]: "
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Заполните форму ниже, чтобы сообщить о найденном дефекте.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание
+      description: Краткое описание сути дефекта
+      placeholder: Опишите, в чем заключается проблема
+    validations:
+      required: true
+
+  - type: textarea
+    id: preconditions
+    attributes:
+      label: Предусловия
+      description: Что должно быть подготовлено до начала теста
+      placeholder: Например, приложение запущено, открыто главное окно
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      description: Пошаговый алгоритм действий для получения ошибки
+      value: |
+        1. 
+        2. 
+        3. 
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_result
+    attributes:
+      label: Ожидаемый результат
+      description: Как программа должна работать по требованиям
+      placeholder: Опишите правильное поведение
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual_result
+    attributes:
+      label: Фактический результат
+      description: Что происходит на самом деле
+      placeholder: Опишите некорректное поведение или текст ошибки
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Скриншоты / Доп. материалы
+      description: Перетащите сюда скриншоты или логи
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Приоритет
+      description: Срочность исправления дефекта
+      options:
+        - Высокий
+        - Средний
+        - Низкий
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Серьезность
+      description: Степень влияния дефекта на работу программы
+      options:
+        - Блокирующий
+        - Критический
+        - Значительный
+        - Незначительный
+        - Тривиальный
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Подтверждение
+      description: Проверка перед отправкой
+      options:
+        - label: Я ознакомился с уже существующими отчетами о дефектах
+          required: true
